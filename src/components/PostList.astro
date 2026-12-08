@@ -19,7 +19,7 @@ const { status } = post.data;
     <span class="b"> · </span> 
     <span>{post.data.keyIngredient}</span> }
     { status && <span class="b"> · </span>
-    <span><a href={`/tags/${encodeURIComponent(status)}/`}>{post.data.status}</a></span> }</p>
+    <span><a class="tags" href={`/tags/${encodeURIComponent(status)}/`}>{post.data.status}</a></span> }</p>
 </article>
 
 
