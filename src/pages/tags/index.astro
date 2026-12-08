@@ -6,13 +6,14 @@ import MainNav from '../../components/MainNav.astro';
 const allRecipes = await getCollection('recipe');
 
 // Get unique status tags
-const tags = [...new Set(allRecipes.map(post => post.data.status).filter(Boolean))];
+const tags = [...new Set(allRecipes.map(post => post.data.status).filter((s): s is string => !!s))];
 
 // Count recipes for each tag
-const tagCounts = tags.reduce((acc, tag) => {
+const tagCounts = tags.reduce<Record<string, number>>((acc, tag) => {
   acc[tag] = allRecipes.filter(post => post.data.status === tag).length;
   return acc;
 }, {});
+tags.sort((a, b) => tagCounts[b] - tagCounts[a]);
 
 const title = 'Recipe Tags · 🐼';
 const description = 'Browse recipes by tag';

@@ -8,8 +8,8 @@
 </div>
 
 <script>
-	const searchInput = document.getElementById('searchInput');
-	const clearButton = document.getElementById('clearButton');
+	const searchInput = document.getElementById('searchInput') as HTMLInputElement;
+	const clearButton = document.getElementById('clearButton') as HTMLButtonElement;
 	const initialResults = document.querySelectorAll('.searchable');
 
 	// Cache the initial set of results
@@ -25,7 +25,7 @@
 		const searchText = searchInput.value.toLowerCase();
 
 		results.forEach(function(result) {
-			const text = result.textContent.toLowerCase();
+			const text = (result.textContent ?? '').toLowerCase();
 
 			if (text.includes(searchText)) {
 				result.classList.remove('hidden');
@@ -52,14 +52,14 @@
 		}
 	}
 
-	function handleKeyDown(event) {
+	function handleKeyDown(event: KeyboardEvent) {
 		if (event.key === 'Escape') {
 			clearSearch();
 			searchInput.blur();
 		}
 	}
 
-	function handleFocus(event) {
+	function handleFocus(event: KeyboardEvent) {
 		if (event.key === '/' && !searchInput.matches(':focus')) {
 			event.preventDefault();
 			searchInput.focus();
@@ -67,12 +67,12 @@
 	}
 
 	// Debounce function to delay search execution
-	function debounce(func, wait) {
-		let timeout;
-		return function executedFunction(...args) {
+	function debounce(func: () => void, wait: number) {
+		let timeout: ReturnType<typeof setTimeout>;
+		return function executedFunction() {
 			const later = () => {
 				clearTimeout(timeout);
-				func(...args);
+				func();
 			};
 			clearTimeout(timeout);
 			timeout = setTimeout(later, wait);

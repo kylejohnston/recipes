@@ -6,20 +6,20 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, pubDate, status } = post.data;
+const { status } = post.data;
 ---
 
 <article class="post-preview searchable">
 	<header class="">
-		<a href={"/recipe/" + post.slug + "/"}><h1 class="text-2xl">{post.data.title}</h1></a>
+		<a href={"/recipe/" + post.id + "/"}><h1 class="text-2xl">{post.data.title}</h1></a>
 	</header>
 	<p class="text-base">{post.data.description}</p>
 	<p class="text-sm text-gray-500 m-0 p-0">
     {post.data.category} { post.data.keyIngredient && 
     <span class="b"> · </span> 
     <span>{post.data.keyIngredient}</span> }
-    { post.data.status && <span class="b"> · </span>
-    <span><a href={`/tags/${encodeURIComponent(status)}/`}>{post.data.status}</a></span> }</p>
+    { status && <span class="b"> · </span>
+    <span><a class="tags" href={`/tags/${encodeURIComponent(status)}/`}>{post.data.status}</a></span> }</p>
 </article>
 
 
