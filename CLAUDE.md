@@ -9,7 +9,11 @@ Static recipe site built with Astro 7 and Tailwind CSS 4 (via `@tailwindcss/vite
 - `npm run preview`: serve `dist/`; in Astro 7 this runs as a background daemon, stop it with `npx astro preview stop`
 - Type check: `npm i --no-save @astrojs/check typescript@6 && npx astro check` (not a saved dependency; `@astrojs/check` does not yet accept TypeScript 7)
 
-Requires Node >= 22.23.4 (see `engines` in package.json).
+Requires Node >= 22.23.4. `.nvmrc` pins the version for both local `nvm use` and Cloudflare builds; Cloudflare Pages v3 ignores `engines` in package.json, and a `NODE_VERSION` dashboard variable can override the file.
+
+## Deployment
+
+Cloudflare builds and deploys on every commit to `main`. The site is fully static (no adapter), so the build only needs the Node version above.
 
 ## Structure
 
