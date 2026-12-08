@@ -6,12 +6,14 @@ import PostList from '../../components/PostList.astro';
 
 export async function getStaticPaths() {
   const allRecipes = await getCollection('recipe');
-  const uniqueTags = [...new Set(allRecipes.map(post => post.data.status).filter(Boolean))];
+  const uniqueTags = [...new Set(allRecipes.map(post => post.data.status).filter((s): s is string => !!s))];
 
   return uniqueTags.map(tag => ({
     params: { tag },
     props: {
-      posts: allRecipes.filter(post => post.data.status === tag)
+      posts: allRecipes
+        .filter(post => post.data.status === tag)
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
     }
   }));
 }
