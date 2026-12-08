@@ -20,30 +20,30 @@ const { title, description, pubDate, heroImage, permalink, alt } = content;
 		</PostContent>
 	</div>
 	<div id="confirmationMessage" class="copied">Copied!</div>
+
+	<script>
+		function copyTitle() {
+			const recipeTitle = document.getElementById('recipeTitle');
+			
+			if (recipeTitle) {
+				recipeTitle.addEventListener('click', () => {
+					const titleText = recipeTitle.textContent;
+					navigator.clipboard.writeText(titleText)
+					.then(() => {
+						recipeTitle.textContent = 'Copied!';
+						setTimeout(() => {
+							recipeTitle.textContent = titleText;
+						}, 1000);
+					})
+					.catch(err => {
+						console.error('Failed to copy text: ', err);
+					});
+				});
+			} else {
+				console.error('Element with ID "recipeTitle" not found.');
+			}
+		}
+		document.addEventListener('DOMContentLoaded', copyTitle);
+	</script>
 </body>
 </html>
-
-<script>
-	function copyTitle() {
-		const recipeTitle = document.getElementById('recipeTitle');
-		
-		if (recipeTitle) {
-			recipeTitle.addEventListener('click', () => {
-				const titleText = recipeTitle.textContent;
-				navigator.clipboard.writeText(titleText)
-				.then(() => {
-					recipeTitle.textContent = 'Copied!';
-					setTimeout(() => {
-						recipeTitle.textContent = titleText;
-					}, 1000);
-				})
-				.catch(err => {
-					console.error('Failed to copy text: ', err);
-				});
-			});
-		} else {
-			console.error('Element with ID "recipeTitle" not found.');
-		}
-	}
-	document.addEventListener('DOMContentLoaded', copyTitle);
-</script>
