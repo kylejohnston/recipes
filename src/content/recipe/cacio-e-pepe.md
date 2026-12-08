@@ -4,7 +4,7 @@ title: Cacio e Pepe Ramen
 # description: optional
 category: Dinner
 # keyIngredient: optional
-status: 👍
+status: 🤩
 ---
 
 ## Ingredients
