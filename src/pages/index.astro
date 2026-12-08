@@ -16,8 +16,17 @@ let permalink = 'https://www.softpanda.de/';
 
 // Data Fetching: List all Markdown posts in the repo.
 
+// Favorites first, then untagged; any other tag lands between. Newest first within each group.
+const tagOrder = ['🤩', '🤔'];
+const rank = (status?: string) => {
+	if (!status) return tagOrder.length + 1;
+	const i = tagOrder.indexOf(status);
+	return i === -1 ? tagOrder.length : i;
+};
 const allRecipes = (await getCollection('recipe')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+	(a, b) =>
+		rank(a.data.status) - rank(b.data.status) ||
+		b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
 // Full Astro Component Syntax:
