@@ -33,4 +33,4 @@ status: 🤔
 - Add cheese in three increments stirring smooth with a whisk after each addition. If cheese is not melting after 30 seconds, check temperature and add heat if necessary.
 - If soup is thin, add more cheese. If soup is thick, add milk.
 
-[Source](http://m.ljworld.com/news/2010/apr/05/free-state-classic-downtown-brewery-shares-its-leg/)
+[Source](https://www2.ljworld.com/news/2010/apr/05/free-state-classic-downtown-brewery-shares-its-leg/)
