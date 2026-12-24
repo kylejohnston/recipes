@@ -152,7 +152,11 @@
     @apply font-sans text-xl text-purple-50;
   }
 
-  /* The pseudo-elements must be the fixed boxes: Safari reads their background color. */
+  /*
+    The pseudo-elements must be the fixed boxes: Safari finds them by hit-testing each
+    screen edge and reads their background color. The mask keeps them from painting over
+    content without hiding them from that test (opacity, visibility or z-index would).
+  */
   .edge-top::after,
   .edge-bottom::after {
     content: '';
@@ -161,6 +165,7 @@
     right: 0;
     z-index: 50;
     pointer-events: none;
+    mask-image: linear-gradient(transparent, transparent);
   }
   .edge-top::after {
     top: 0;
