@@ -8,8 +8,6 @@
 	import { colorAt } from '../palette';
 
 	const root = document.documentElement;
-	const edgeTop = document.querySelector<HTMLElement>('.edge-top')!;
-	const edgeBottom = document.querySelector<HTMLElement>('.edge-bottom')!;
 	const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
 	const properties = ['--edge-top-background', '--edge-bottom-background'];
 
@@ -18,13 +16,12 @@
 	let frame = 0;
 	let restore = () => {};
 
-	// The strips are fixed, so their rects give the real screen edges,
-	// including while Safari's toolbar expands or collapses.
+	// innerHeight follows Safari's toolbar as it expands or collapses.
 	function update() {
 		frame = 0;
 		const page = document.body.getBoundingClientRect();
-		const top = colorAt((edgeTop.getBoundingClientRect().top - page.top) / page.height);
-		const bottom = colorAt((edgeBottom.getBoundingClientRect().bottom - page.top) / page.height);
+		const top = colorAt(-page.top / page.height);
+		const bottom = colorAt((window.innerHeight - page.top) / page.height);
 		root.style.setProperty(properties[0], top);
 		root.style.setProperty(properties[1], bottom);
 		themeColor.content = top;

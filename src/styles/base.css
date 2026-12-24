@@ -152,24 +152,26 @@
     @apply font-sans text-xl text-purple-50;
   }
 
-  .edge-top,
-  .edge-bottom {
+  /* The pseudo-elements must be the fixed boxes: Safari reads their background color. */
+  .edge-top::after,
+  .edge-bottom::after {
+    content: '';
     position: fixed;
     left: 0;
     right: 0;
     z-index: 50;
     pointer-events: none;
   }
-  .edge-top { top: 0; height: max(12px, env(safe-area-inset-top)); }
-  .edge-bottom { bottom: 0; height: max(12px, env(safe-area-inset-bottom)); }
-  .edge-top::after,
-  .edge-bottom::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .edge-top::after {
+    top: 0;
+    height: max(12px, env(safe-area-inset-top));
+    background: var(--edge-top-background);
   }
-  .edge-top::after { background: var(--edge-top-background); }
-  .edge-bottom::after { background: var(--edge-bottom-background); }
+  .edge-bottom::after {
+    bottom: 0;
+    height: max(12px, env(safe-area-inset-bottom));
+    background: var(--edge-bottom-background);
+  }
 
   a:link, a:visited { @apply text-purple-100; }
   a:hover, a:active { @apply underline; }
