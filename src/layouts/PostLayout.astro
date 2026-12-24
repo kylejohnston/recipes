@@ -2,6 +2,7 @@
 // PURPOSE: VIEW A SINGLE POST/RECIPE
 import BaseHead from '../components/BaseHead.astro';
 import MainNav from '../components/MainNav.astro';
+import EdgeStrips from '../components/EdgeStrips.astro';
 import PostContent from '../components/PostContent.astro';
 
 const { content } = Astro.props;
@@ -12,7 +13,8 @@ const { title, description, pubDate, heroImage, permalink, alt } = content;
 	<BaseHead {title} {description} {permalink} />
 </head>
 
-<body class="mx-auto"><!-- copied -->
+<body>
+	<EdgeStrips />
 	<MainNav />
 	<div class="post wrapper rounded-lg py-2">
 		<PostContent {title} {heroImage} {pubDate} {alt} {description}>

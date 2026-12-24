@@ -20,6 +20,7 @@ Cloudflare builds and deploys on every commit to `main`. The site is fully stati
 - `src/content/recipe/*.md`: one Markdown file per recipe. Copy `.template.md` to start a new one. Files beginning with `.` or `_` are ignored by the loader.
 - `src/content.config.ts`: the `recipe` collection (Content Layer `glob()` loader, Zod schema from `astro/zod`). The entry `id` is the filename slug and is used in `/recipe/[id]/` URLs.
 - `status` frontmatter holds an emoji tag; `src/pages/tags/` builds pages from it.
+- `src/palette.ts` holds the page colors. `EdgeStrips.astro` (first child of every `<body>`) tracks the gradient color at each screen edge for mobile Safari; the background must stay a vertical gradient on `body` so one color matches a whole edge.
 - `getCollection()` order is not deterministic, so every list sorts explicitly (homepage by tag rank 🤩, 🤔, other tags, untagged, then `pubDate` desc; tag pages by `pubDate` desc; tags index by count desc).
 
 ## Gotchas

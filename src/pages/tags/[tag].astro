@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import MainNav from '../../components/MainNav.astro';
+import EdgeStrips from '../../components/EdgeStrips.astro';
 import PostList from '../../components/PostList.astro';
 
 export async function getStaticPaths() {
@@ -31,7 +32,8 @@ const permalink = `https://softpanda.de/tags/${tag}`;
     <BaseHead {title} {description} {permalink} />
   </head>
 
-  <body class="mx-auto">
+  <body>
+    <EdgeStrips />
     <MainNav />
     <div class="wrapper px-3">
       <h1 class="my-6 text-3xl font-bold">Recipes tagged with {tag}</h1>

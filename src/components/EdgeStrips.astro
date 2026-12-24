@@ -1,0 +1,75 @@
+---
+// PURPOSE: PAINT THE TOP AND BOTTOM SCREEN EDGES (MOBILE SAFARI STATUS BAR AND TOOLBAR)
+---
+<div class="edge-top" aria-hidden="true"></div>
+<div class="edge-bottom" aria-hidden="true"></div>
+
+<script>
+	import { colorAt } from '../palette';
+
+	const root = document.documentElement;
+	const edgeTop = document.querySelector<HTMLElement>('.edge-top')!;
+	const edgeBottom = document.querySelector<HTMLElement>('.edge-bottom')!;
+	const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+	const properties = ['--edge-top-background', '--edge-bottom-background'];
+
+	let listeners: AbortController | undefined;
+	let observer: ResizeObserver | undefined;
+	let frame = 0;
+	let restore = () => {};
+
+	// The strips are fixed, so their rects give the real screen edges,
+	// including while Safari's toolbar expands or collapses.
+	function update() {
+		frame = 0;
+		const page = document.body.getBoundingClientRect();
+		const top = colorAt((edgeTop.getBoundingClientRect().top - page.top) / page.height);
+		const bottom = colorAt((edgeBottom.getBoundingClientRect().bottom - page.top) / page.height);
+		root.style.setProperty(properties[0], top);
+		root.style.setProperty(properties[1], bottom);
+		themeColor.content = top;
+	}
+
+	function schedule() {
+		frame ||= requestAnimationFrame(update);
+	}
+
+	function start() {
+		if (listeners) return;
+		const inline = properties.map((name) => root.style.getPropertyValue(name));
+		const content = themeColor.content;
+		restore = () => {
+			properties.forEach((name, i) => root.style.setProperty(name, inline[i]));
+			themeColor.content = content;
+		};
+
+		listeners = new AbortController();
+		const options = { signal: listeners.signal, passive: true };
+		window.addEventListener('scroll', schedule, options);
+		window.addEventListener('resize', schedule, options);
+		window.visualViewport?.addEventListener('resize', schedule, options);
+		window.visualViewport?.addEventListener('scroll', schedule, options);
+
+		// Document height changes without a resize event (search filtering, late fonts).
+		observer = new ResizeObserver(schedule);
+		observer.observe(document.body);
+		schedule();
+	}
+
+	function stop() {
+		listeners?.abort();
+		listeners = undefined;
+		observer?.disconnect();
+		cancelAnimationFrame(frame);
+		frame = 0;
+		restore();
+	}
+
+	// pageshow covers first load and back/forward cache restores.
+	window.addEventListener('pagehide', stop);
+	window.addEventListener('pageshow', () => {
+		start();
+		schedule();
+	});
+	start();
+</script>
