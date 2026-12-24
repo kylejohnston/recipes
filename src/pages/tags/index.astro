@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import MainNav from '../../components/MainNav.astro';
+import EdgeStrips from '../../components/EdgeStrips.astro';
 
 const allRecipes = await getCollection('recipe');
 
@@ -25,7 +26,8 @@ const permalink = 'https://softpanda.de/tags';
     <BaseHead {title} {description} {permalink} />
   </head>
 
-  <body class="mx-auto">
+  <body>
+    <EdgeStrips />
     <MainNav />
     <div class="wrapper px-3">
       <h1 class="text-3xl font-bold my-6">Recipe Tags</h1>

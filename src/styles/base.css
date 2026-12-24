@@ -80,7 +80,7 @@
 }
 
 @utility copied {
-  @apply absolute top-12 right-1/2 translate-x-1/2 bg-purple-900 py-5 px-10 rounded-full shadow-2xl border-purple-600 border-2 hidden;
+  @apply absolute top-[calc(3rem+env(safe-area-inset-top))] right-1/2 translate-x-1/2 bg-purple-900 py-5 px-10 rounded-full shadow-2xl border-purple-600 border-2 hidden;
 }
 
 @utility search-wrapper {
@@ -136,20 +136,46 @@
 }
 
 @layer components {
-  html { 
-    background:
-        linear-gradient(to bottom right, hsl(256deg, 72%, 18%, 1), transparent),
-        linear-gradient(to bottom left, #48178C, transparent),
-        linear-gradient(to top right, #A94279, transparent),
-        linear-gradient(to top left, #CE8BD0, transparent),
-        linear-gradient(to top, #FFF6, transparent),
-        hsl(256deg, 72%, 18%, 0.2);
-    background-blend-mode: hard-light;
-    min-height:100%;
-    @apply mb-0;
+  /* Colors come from src/palette.ts; EdgeStrips.astro keeps the edge values current. */
+  html {
+    background: var(--edge-top-background);
   }
   body {
-    @apply max-w-xl mx-auto p-2 font-sans text-xl text-purple-50 md:px-0;
+    background: var(--page-gradient) var(--edge-bottom-background);
+    min-height: 100dvh;
+    /* Full width so the gradient reaches the screen edges; padding centers a 36rem column. */
+    padding:
+      max(12px, env(safe-area-inset-top))
+      max(0.5rem, env(safe-area-inset-right), (100% - 36rem) / 2)
+      max(12px, env(safe-area-inset-bottom))
+      max(0.5rem, env(safe-area-inset-left), (100% - 36rem) / 2);
+    @apply font-sans text-xl text-purple-50;
+  }
+
+  /*
+    The pseudo-elements must be the fixed boxes: Safari finds them by hit-testing each
+    screen edge and reads their background color. The mask keeps them from painting over
+    content without hiding them from that test (opacity, visibility or z-index would).
+  */
+  .edge-top::after,
+  .edge-bottom::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, transparent);
+  }
+  .edge-top::after {
+    top: 0;
+    height: max(12px, env(safe-area-inset-top));
+    background: var(--edge-top-background);
+  }
+  .edge-bottom::after {
+    bottom: 0;
+    height: max(12px, env(safe-area-inset-bottom));
+    background: var(--edge-bottom-background);
   }
 
   a:link, a:visited { @apply text-purple-100; }
